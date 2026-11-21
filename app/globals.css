@@ -40,7 +40,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
-  font-size: 18px;
+  font-size: 17px;                 /* all reading text: paragraphs, lists, the abstract, tables */
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   transition: background-color 300ms ease, color 300ms ease;
@@ -98,7 +98,7 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 .hero h1 .accent { color: var(--accent); }
 .authors { font-size: 19px; margin: 6px 0 0; }
 .authors sup { color: var(--accent-2); }
-.affil { color: var(--ink-soft); font-size: 16px; margin: 2px 0 20px; }
+.affil { color: var(--ink-soft); font-size: 15px; margin: 2px 0 20px; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 8px; }
 .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .sparkles i { position: absolute; width: 6px; height: 6px; background: var(--accent-2); animation: twinkle 2.6s steps(3) infinite; opacity: 0; }
@@ -106,7 +106,7 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.6); } 50% { opacity: 0.85; transform: scale(1); } }
 
 .tldr { margin: 26px auto 0; max-width: 780px; text-align: left; background: var(--paper); border: 1px solid var(--rule);
-  border-left: 6px solid var(--accent-2); padding: 14px 18px; font: 400 16px/1.65 var(--font-pixel), monospace; }   /* the summary in the pixel font, like the headings */
+  border-left: 6px solid var(--accent-2); padding: 14px 18px; font: 400 15px/1.7 var(--font-pixel), monospace; }   /* the summary in the pixel font, like the headings */
 .tldr b { font-family: var(--font-pixel), monospace; color: var(--accent-2); margin-right: 6px; }
 
 /* ---- figures ------------------------------------------------------------------------ */
@@ -139,7 +139,6 @@ h2 { font-size: 25px; margin: 0 0 16px; display: flex; align-items: baseline; ga
 h2 .num { color: var(--accent-2); font-size: 18px; }
 h3 { font-size: 17px; margin: 26px 0 8px; color: var(--accent); }
 p { margin: 0 0 14px; }
-.lead { font-size: 19px; }
 ul.clean { padding-left: 22px; margin: 0 0 14px; }
 ul.clean li { margin: 6px 0; }
 ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px; }
@@ -188,7 +187,7 @@ ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px;
 .nf .t { position: absolute; left: 0; right: 0; bottom: 0; font-family: var(--font-mono), monospace; font-size: 11px; line-height: 1.5;
   background: rgba(20, 18, 30, 0.72); color: #fff; padding: 0 4px; }
 .nf.ctx { outline: 3px solid var(--accent); outline-offset: 1px; }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--ink-soft); margin: 12px 0; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 15px; color: var(--ink-soft); margin: 12px 0; align-items: center; }
 .sw { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); vertical-align: -2px; margin-right: 6px; }
 
 .mask { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; max-width: 360px; }
@@ -212,7 +211,7 @@ ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px;
 
 /* ---- tables -------------------------------------------------------------------------------- */
 .table-wrap { overflow-x: auto; margin: 10px 0 0; }
-table { border-collapse: collapse; width: 100%; font-size: 16px; background: transparent; }
+table { border-collapse: collapse; width: 100%; font-size: inherit; background: transparent; }
 caption { caption-side: top; text-align: left; font-size: 15px; color: var(--ink-soft); padding-bottom: 8px; }
 caption b { color: var(--ink); }
 thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 500; font-size: 13px; letter-spacing: 0.02em; }
