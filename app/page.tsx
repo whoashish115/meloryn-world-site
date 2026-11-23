@@ -62,15 +62,7 @@ export default function Page() {
           <p className="authors">Author Name<sup>1</sup></p>
           <p className="affil"><sup>1</sup>Independent research</p>
           <div className="links">
-            <span className="btn ghost" aria-disabled="true">▤ Paper (soon)</span>
-            <span className="btn ghost" aria-disabled="true">✦ arXiv (soon)</span>
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
-            <span className="btn ghost" aria-disabled="true">▶ Video (soon)</span>
-            <span className="btn ghost" aria-disabled="true">◈ Model (soon)</span>
-            <span className="btn ghost" aria-disabled="true">◎ Demo Space (soon)</span>
-            <span className="btn ghost" aria-disabled="true">▦ Dataset (soon)</span>
-            <span className="btn ghost" aria-disabled="true">∿ W&amp;B logs (soon)</span>
-            <span className="btn ghost" aria-disabled="true">♥ Play on itch.io (soon)</span>
             <a className="btn" href="#experiments">◆ Results</a>
             <a className="btn" href="#citation">❝ BibTeX</a>
           </div>
