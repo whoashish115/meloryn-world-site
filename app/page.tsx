@@ -63,6 +63,7 @@ export default function Page() {
           <p className="affil"><sup>1</sup>Independent research</p>
           <div className="links">
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
+            <span className="btn ghost" aria-disabled="true">◎ Demo Space (soon)</span>
             <a className="btn" href="#experiments">◆ Results</a>
             <a className="btn" href="#citation">❝ BibTeX</a>
           </div>
