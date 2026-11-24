@@ -7,7 +7,7 @@ const TITLE = "Meloryn: Learning to Dream a 2D Platformer with a Small Action-Co
 const BIBTEX = `@misc{meloryn2026,
   title  = {Meloryn: Learning to Dream a 2D Platformer
             with a Small Action-Conditioned World Model},
-  author = {Author Name},
+  author = {Ashish Kumar},
   year   = {2026},
   note   = {Project page}
 }`;
@@ -59,7 +59,7 @@ export default function Page() {
             <span className="accent">Meloryn</span>: Learning to Dream a 2D Platformer with a Small
             Action-Conditioned World Model
           </h1>
-          <p className="authors">Author Name<sup>1</sup></p>
+          <p className="authors">Ashish Kumar<sup>1</sup></p>
           <p className="affil"><sup>1</sup>Independent research</p>
           <div className="links">
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
@@ -143,9 +143,11 @@ export default function Page() {
           <h2><span className="num">02</span>Environment</h2>
           <p>
             Meloryn was built for this project, so every pixel is original and every frame carries an exact
-            action label. Each level is generated from a seed (rounded terrain with fluffy tops, pits, bubble-block
-            stairs, mushroom pillars, one-way cloud platforms, crystal hazards and light motes) and ends at a
-            glowing portal. The heroine, Lumi, can run, jump with variable height and slash; she has three hearts.
+            action label. Each level is generated from a seed in one of eight worlds (meadow, night, forest, stone,
+            desert, snow, space, and a violet castle with the final boss), with pits, block stairs, pillars, one-way
+            platforms, springs, crumbling blocks, spikes, light motes and heart pick-ups, and ends at a glowing
+            portal. Seven kinds of monster and the boss live in them. The heroine, Lumi, can run, jump with variable
+            height and slash; she has three hearts.
           </p>
           <div className="grid2">
             <figure>
@@ -160,9 +162,10 @@ export default function Page() {
                   <tr><td>Resolution</td><td>256×144, 16-px tiles</td></tr>
                   <tr><td>Frame rate</td><td>20 fps</td></tr>
                   <tr><td>Actions</td><td>12 = move {"{none, ←, →}"} × jump × slash</td></tr>
-                  <tr><td>Palette</td><td>96 colors</td></tr>
-                  <tr><td>Level length</td><td>110–170 tiles</td></tr>
-                  <tr><td>Variants</td><td>day, night</td></tr>
+                  <tr><td>Palette</td><td>252 colors</td></tr>
+                  <tr><td>Level length</td><td>80–125 tiles</td></tr>
+                  <tr><td>Worlds</td><td>8, the last with a boss</td></tr>
+                  <tr><td>Monsters</td><td>7 kinds + the boss</td></tr>
                   <tr><td>Simulation</td><td>~4,000 frames/s/core</td></tr>
                 </tbody>
               </table>
@@ -170,15 +173,18 @@ export default function Page() {
           </div>
           <Monsters />
           <figure style={{ marginTop: 26 }}>
-            <div className="frame"><img className="px" src="/media/world_themes.png" alt="Eight random levels, four by day and four by night" /></div>
-            <figcaption className="caption"><b>Figure 3.</b> Random levels by day (top) and by night (bottom).</figcaption>
+            <div className="frame"><img className="px" src="/media/world_themes.png" alt="One moment from each of the eight worlds" /></div>
+            <figcaption className="caption"><b>Figure 3.</b> The eight worlds: meadow, night, forest and stone (top);
+              desert, snow, space and the castle (bottom).</figcaption>
           </figure>
           <h3>Data collection</h3>
           <p>
             A scripted player mixes goal-directed play (running, jumping gaps and walls, slashing nearby monsters,
             with a per-life skill level) with random held actions and idle periods, so that each action appears in
-            varied situations, including deaths, respawns and level transitions. CPU data-loader workers simulate
-            16 games each and emit random 16-frame windows; nothing is written to disk.
+            varied situations, including deaths, respawns and level transitions. Half of the time it plays more like
+            a person: it goes left as readily as right, stops, turns around, and taps or holds jump (on its own the
+            scripted player pressed left only 5% of the time). CPU data-loader workers simulate 16 games
+            each and emit random 16-frame windows (32 in the fine phase); nothing is written to disk.
           </p>
         </Reveal>
 
@@ -188,7 +194,7 @@ export default function Page() {
           <div className="pipeline" role="img" aria-label="Game to clips to tokenizer to dynamics to dream">
             <div className="stage"><span className="label">Game</span><span>scripted agent, procedural levels</span></div>
             <div className="wire" />
-            <div className="stage"><span className="label">Clips</span><span>16 frames + actions</span></div>
+            <div className="stage"><span className="label">Clips</span><span>16 or 32 frames + actions</span></div>
             <div className="wire" />
             <div className="stage"><span className="label">Tokenizer</span><span>256×144 → 8×36×64</span></div>
             <div className="wire" />
@@ -202,7 +208,7 @@ export default function Page() {
           <h3>3.1 Palette tokenizer</h3>
           <p>
             A convolutional autoencoder <C n={12} /> with two 2× downsampling stages maps a frame to an 8-channel
-            latent of 36×64. Instead of regressing RGB, the decoder outputs logits over the 96 palette colors at
+            latent of 36×64. Instead of regressing RGB, the decoder outputs logits over the 252 palette colors at
             every pixel and is trained with cross-entropy and a small KL term; decoding takes the arg-max, so
             outputs are always valid pixel art. Rare colors count more in the loss, because the heroine covers only 0.5% of
             the pixels. Latents are normalised per channel before dynamics training.
@@ -262,7 +268,7 @@ export default function Page() {
               <caption><b>Table 2.</b> Model configuration.</caption>
               <thead><tr><th>Component</th><th>Setting</th><th className="num">Params</th></tr></thead>
               <tbody>
-                <tr><td>Tokenizer</td><td>encoder 64-128-256, decoder 32-64-128, f = 4, 8 latent channels</td><td className="num">≈5.5M</td></tr>
+                <tr><td>Tokenizer</td><td>channels 32-64-128, f = 4, 8 latent channels, palette decoder</td><td className="num">≈1.7M</td></tr>
                 <tr><td>Dynamics</td><td>width 768, 12 blocks, 12 heads, patch 4 then 2, context 15 then 31</td><td className="num">≈180M</td></tr>
                 <tr><td>Conditioning</td><td>adaLN-Zero from noise level + action (13 incl. null)</td><td className="num">in dynamics</td></tr>
               </tbody>
@@ -413,7 +419,10 @@ export default function Page() {
 
         <Reveal as="section" id="acknowledgements">
           <h2><span className="num">08</span>Acknowledgements</h2>
-          <p>To be added.</p>
+          <p>
+            Built with PyTorch, tracked with Weights &amp; Biases and backed up on Hugging Face. The game, its art,
+            the levels and the model are original work made for this project.
+          </p>
         </Reveal>
 
         <Reveal as="section" id="citation">
