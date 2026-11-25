@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 /* ---------- navbar: scroll-spy, reading progress, day/night ---------------------------- */
 const SECTIONS = [
@@ -168,20 +168,15 @@ export function Sprite({ a, scale }: { a: Anim; scale: number }) {
   );
 }
 
-export function SpriteViewer() {
-  const [i, setI] = useState(1);
+export function SpriteViewer() {                         // all of Lumi's animations at once
   return (
-    <div>
-      <div className="sprite-stage">
-        <Sprite key={LUMI[i].src} a={LUMI[i]} scale={8} />
-      </div>
-      <div className="sprite-tabs" role="tablist" aria-label="Animation">
-        {LUMI.map((a, k) => (
-          <button key={a.label} role="tab" aria-selected={k === i} className={`btn small${k === i ? " on" : ""}`} onClick={() => setI(k)}>
-            {a.label}
-          </button>
-        ))}
-      </div>
+    <div className="sprite-stage">
+      {LUMI.map((a) => (
+        <figure key={a.label} className="sprite-cell">
+          <Sprite a={a} scale={3} />
+          <figcaption>{a.label}</figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -225,8 +220,7 @@ function samplePattern(rand: () => number) {
 }
 
 export function NoiseFigure() {
-  const [seed, setSeed] = useState(7);
-  const pattern = useMemo(() => samplePattern(mulberry(seed)), [seed]);
+  const pattern = useMemo(() => samplePattern(mulberry(7)), []);
   return (
     <div>
       <div className="noise-grid">
@@ -245,9 +239,6 @@ export function NoiseFigure() {
       <div className="legend">
         <span><i className="sw" style={{ background: "var(--accent)" }} />clean context (t &lt; 0.1)</span>
         <span><i className="sw" style={{ background: "var(--rule)" }} />noised frames the loss is computed on</span>
-        <button className="btn small" onClick={() => setSeed((s) => s + 1 + Math.floor(Math.random() * 1000))}>
-          ↻ Resample
-        </button>
       </div>
     </div>
   );
@@ -280,58 +271,54 @@ export function AttentionMask() {
   );
 }
 
-/* ---------- real vs dream comparison slider ------------------------------------------------- */
-export function Compare({ left, right, leftLabel, rightLabel, pending }: {
-  left: string; right: string; leftLabel: string; rightLabel: string; pending?: string;
+/* ---------- training curves: the values that were logged to Weights & Biases ------------------ */
+type Seg = readonly (readonly number[])[];
+const YT = [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2];
+export function TrainingCurve({ title, train, val, maxStep, marks = [] }: {
+  title: string; train: readonly Seg[]; val: readonly Seg[]; maxStep: number; marks?: { step: number; label: string }[];
 }) {
-  const box = useRef<HTMLDivElement | null>(null);
-  const [x, setX] = useState(50);
-  const [boxW, setBoxW] = useState(0);
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setBoxW(el.clientWidth));
-    ro.observe(el);
-    setBoxW(el.clientWidth);
-    return () => ro.disconnect();
-  }, []);
-  const move = useCallback((clientX: number) => {
-    const r = box.current?.getBoundingClientRect();
-    if (r) setX(Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100)));
-  }, []);
+  const W = 440, H = 250, L = 44, B = 36, T = 30, R = 12;
+  const lo = Math.log10(0.02), hi = Math.log10(2.5);
+  const sx = (s: number) => L + (s / maxStep) * (W - L - R);
+  const sy = (v: number) => T + ((hi - Math.log10(Math.min(Math.max(v, 0.02), 2.5))) / (hi - lo)) * (H - T - B);
+  const pts = (g: Seg) => g.map(([s, v]) => `${sx(s).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+  const xt = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round((f * maxStep) / 1000) * 1000);
   return (
-    <div
-      ref={box}
-      className="frame compare"
-      onPointerDown={(e) => {
-        (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
-        move(e.clientX);
-      }}
-      onPointerMove={(e) => e.buttons && move(e.clientX)}
-      role="slider"
-      aria-label="Comparison divider"
-      aria-valuenow={Math.round(x)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowLeft") setX((v) => Math.max(0, v - 5));
-        if (e.key === "ArrowRight") setX((v) => Math.min(100, v + 5));
-      }}
-    >
-      <img className="px" src={right} alt={rightLabel} />
-      <div className="over" style={{ width: `${x}%` }}>
-        <img className="px" src={left} alt={leftLabel} style={{ width: boxW || "100%" }} />
-      </div>
-      {pending && (
-        <div className="pending-veil" style={{ left: `${x}%` }}>
-          <span>{pending}</span>
-        </div>
-      )}
-      <div className="handle" style={{ left: `${x}%` }} />
-      <span className="lab" style={{ left: 10 }}>{leftLabel}</span>
-      <span className="lab" style={{ right: 10 }}>{rightLabel}</span>
-    </div>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={title} style={{ fontFamily: "var(--font-mono)", fontSize: 11 }}>
+      <text x={L} y={18} fill="var(--ink)" style={{ fontFamily: "var(--font-pixel)", fontSize: 17 }}>{title}</text>
+      {YT.map((v) => (
+        <g key={v}>
+          <line x1={L} x2={W - R} y1={+sy(v).toFixed(1)} y2={+sy(v).toFixed(1)} stroke="var(--rule)" />
+          <text x={L - 6} y={+(sy(v) + 4).toFixed(1)} textAnchor="end" fill="var(--muted)">{v}</text>
+        </g>
+      ))}
+      {xt.map((s) => (
+        <text key={s} x={+sx(s).toFixed(1)} y={H - B + 16} textAnchor="middle" fill="var(--muted)">{s ? `${s / 1000}k` : "0"}</text>
+      ))}
+      <text x={(L + W - R) / 2} y={H - 4} textAnchor="middle" fill="var(--ink-soft)">training step</text>
+      {marks.map((m) => (
+        <g key={m.step}>
+          <line x1={+sx(m.step).toFixed(1)} x2={+sx(m.step).toFixed(1)} y1={T} y2={H - B} stroke="var(--accent-2)" strokeDasharray="4 4" />
+          <text x={+(sx(m.step) + 5).toFixed(1)} y={T + 12} fill="var(--accent-2)">{m.label}</text>
+        </g>
+      ))}
+      {train.map((g, i) => (
+        <polyline key={`t${i}`} fill="none" stroke="var(--muted)" strokeWidth={1.3} opacity={0.75} points={pts(g)} />
+      ))}
+      {val.map((g, i) => {
+        const c = i < val.length - 1 ? "var(--accent-2)" : "var(--accent)";
+        return (
+          <g key={`v${i}`}>
+            <polyline fill="none" stroke={c} strokeWidth={2.5} points={pts(g)} />
+            {g.map(([s, v], j) => (
+              <circle key={j} cx={+sx(s).toFixed(1)} cy={+sy(v).toFixed(1)} r={2.4} fill={c}>
+                <title>{`step ${s.toLocaleString("en")}: ${v}`}</title>
+              </circle>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 

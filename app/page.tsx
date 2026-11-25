@@ -1,6 +1,7 @@
 import {
-  AttentionMask, CopyButton, Counter, HorizonChart, Monsters, Navbar, NoiseFigure, Reveal, SpriteViewer,
+  AttentionMask, CopyButton, Counter, HorizonChart, Monsters, Navbar, NoiseFigure, Reveal, SpriteViewer, TrainingCurve,
 } from "./ui";
+import { CURVES } from "./curves";
 
 const TITLE = "Meloryn: Learning to Dream a 2D Platformer with a Small Action-Conditioned World Model";
 
@@ -84,13 +85,13 @@ export default function Page() {
           <div className="native">
             <span className="arrow-up" aria-hidden="true">▲</span>
             <div className="one-to-one">
-              <img className="px day" src="/media/frame-day.png" width={256} height={144} alt="One frame at its real size, 256 by 144 pixels" />
-              <img className="px night" src="/media/frame-night.png" width={256} height={144} alt="One night frame at its real size, 256 by 144 pixels" />
+              <img className="px day" src="/media/gameplay-day.gif" width={256} height={144} alt="The game at its real size, 256 by 144 pixels" />
+              <img className="px night" src="/media/gameplay-night.gif" width={256} height={144} alt="The night game at its real size, 256 by 144 pixels" />
             </div>
             <p className="note">
               <span className="label">Actual size · 256×144</span>
-              The view above is magnified. This is one real frame at 1:1, exactly what the world model sees and
-              must predict, 20 times per second.
+              The view above is magnified. This is the game at 1:1, one screen pixel per game pixel: exactly what
+              the world model sees and must predict, 20 times per second.
             </p>
           </div>
           <figcaption className="caption">
@@ -152,7 +153,7 @@ export default function Page() {
           <div className="grid2">
             <figure>
               <SpriteViewer />
-              <figcaption className="caption"><b>Figure 2.</b> Lumi (12×16 px) shown at 8×. Pick an animation.</figcaption>
+              <figcaption className="caption"><b>Figure 2.</b> Lumi (12×16 px) shown at 3×: her five animations.</figcaption>
             </figure>
             <div className="table-wrap" style={{ marginTop: 0 }}>
               <table>
@@ -251,7 +252,7 @@ export default function Page() {
             <NoiseFigure />
             <figcaption className="caption">
               <b>Figure 5.</b> One training clip (real frames) with sampled noise levels. Outlined frames are context;
-              the rest are denoised. Press Resample to draw another pattern.
+              the rest are denoised.
             </figcaption>
           </figure>
 
@@ -322,6 +323,22 @@ export default function Page() {
               </table>
             </div>
           </div>
+          <figure style={{ marginTop: 26 }}>
+            <div className="curves">
+              <TrainingCurve title="Coarse phase" train={CURVES.coarse.train} val={CURVES.coarse.val} maxStep={47445}
+                marks={[{ step: 16651, label: "8 worlds" }]} />
+              <TrainingCurve title="Fine phase (final model)" train={CURVES.fine.train} val={CURVES.fine.val} maxStep={183057} />
+            </div>
+            <div className="legend">
+              <span><i className="sw" style={{ background: "var(--muted)" }} />training loss (running mean)</span>
+              <span><i className="sw" style={{ background: "var(--accent)" }} />validation loss</span>
+              <span><i className="sw" style={{ background: "var(--accent-2)" }} />validation loss on the first game (2 worlds)</span>
+            </div>
+            <figcaption className="caption"><b>Figure 6.</b> Training curves as logged to Weights &amp; Biases, log scale.
+              The coarse phase began on the first version of the game (day and night only); at step 16,651 the game grew
+              to eight worlds and the validation set changed with it, so the loss jumps and falls again. The fine phase
+              starts from the grown coarse weights and ends at 0.0270.</figcaption>
+          </figure>
         </Reveal>
 
         {/* ------------------------------------------------------------------ experiments */}
@@ -349,7 +366,7 @@ export default function Page() {
           <div className="grid2" style={{ marginTop: 26 }}>
             <figure>
               <HorizonChart series={RESULTS} yMin={0.8} />
-              <figcaption className="caption"><b>Figure 6.</b> Fraction of pixels identical to the real game, k frames
+              <figcaption className="caption"><b>Figure 7.</b> Fraction of pixels identical to the real game, k frames
                 after the context, using the real actions. The fine model is ahead up to 8 frames;
                 at 32 frames (1.6 s) it drifts more than the coarse one.</figcaption>
             </figure>
