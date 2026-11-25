@@ -8,7 +8,6 @@ const TITLE = "Meloryn: Learning to Dream a 2D Platformer with a Small Action-Co
 const BIBTEX = `@misc{meloryn2026,
   title  = {Meloryn: Learning to Dream a 2D Platformer
             with a Small Action-Conditioned World Model},
-  author = {Ashish Kumar},
   year   = {2026},
   note   = {Project page}
 }`;
@@ -60,8 +59,6 @@ export default function Page() {
             <span className="accent">Meloryn</span>: Learning to Dream a 2D Platformer with a Small
             Action-Conditioned World Model
           </h1>
-          <p className="authors">Ashish Kumar<sup>1</sup></p>
-          <p className="affil"><sup>1</sup>Independent research</p>
           <div className="links">
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
             <span className="btn ghost" aria-disabled="true">◎ Demo Space (soon)</span>
@@ -150,12 +147,12 @@ export default function Page() {
             portal. Seven kinds of monster and the boss live in them. The heroine, Lumi, can run, jump with variable
             height and slash; she has three hearts.
           </p>
-          <div className="grid2">
-            <figure>
-              <SpriteViewer />
-              <figcaption className="caption"><b>Figure 2.</b> Lumi (12×16 px) shown at 3×: her five animations.</figcaption>
-            </figure>
-            <div className="table-wrap" style={{ marginTop: 0 }}>
+          <figure>
+            <SpriteViewer />
+            <figcaption className="caption"><b>Figure 2.</b> Lumi (12×16 px) shown at 4×: her five animations.</figcaption>
+          </figure>
+          <div>
+            <div className="table-wrap" style={{ marginTop: 22 }}>
               <table>
                 <caption><b>Table 1.</b> Environment.</caption>
                 <thead><tr><th>Property</th><th>Value</th></tr></thead>

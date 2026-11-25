@@ -96,10 +96,7 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 .hero { position: relative; text-align: center; padding: 64px 0 18px; }
 .hero h1 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.15; margin: 14px auto 14px; max-width: 860px; }
 .hero h1 .accent { color: var(--accent); }
-.authors { font-size: 17px; margin: 6px 0 0; }
-.authors sup { color: var(--accent-2); }
-.affil { color: var(--ink-soft); font-size: 14px; margin: 2px 0 20px; }
-.links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 8px; }
 .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .sparkles i { position: absolute; width: 6px; height: 6px; background: var(--accent-2); animation: twinkle 2.6s steps(3) infinite; opacity: 0; }
 .sparkles i:nth-child(2n) { background: var(--accent); width: 4px; height: 4px; }
@@ -151,7 +148,7 @@ ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px;
 .reveal { opacity: 1; transform: none; }
 
 /* ---- sprite viewer -------------------------------------------------------------------- */
-.sprite-stage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px 18px; min-height: 120px;
+.sprite-stage { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 6px 26px; min-height: 120px;
   background: var(--frame-bg); border: 2px solid var(--ink); padding: 18px 12px 0; position: relative; overflow: hidden; }
 .sprite-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px;
   background: repeating-linear-gradient(90deg, var(--accent) 0 12px, color-mix(in srgb, var(--accent) 70%, #fff) 12px 24px); opacity: 0.55; }

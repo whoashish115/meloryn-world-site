@@ -169,11 +169,13 @@ export function Sprite({ a, scale }: { a: Anim; scale: number }) {
 }
 
 export function SpriteViewer() {                         // all of Lumi's animations at once
+  const scale = 4;
   return (
     <div className="sprite-stage">
       {LUMI.map((a) => (
         <figure key={a.label} className="sprite-cell">
-          <Sprite a={a} scale={3} />
+          {/* Lumi stands at x 2-14 of each 28-px cell (the rest is room for the slash): shift her over the label */}
+          <div style={{ transform: `translateX(${6 * scale}px)` }}><Sprite a={a} scale={scale} /></div>
           <figcaption>{a.label}</figcaption>
         </figure>
       ))}
