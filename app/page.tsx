@@ -3,13 +3,12 @@ import {
 } from "./ui";
 import { CURVES } from "./curves";
 
-const TITLE = "Meloryn: Learning to Dream a 2D Platformer with a Small Action-Conditioned World Model";
+const TITLE = "Meloryn: a platformer dreamed by a neural network";
 
 const BIBTEX = `@misc{meloryn2026,
-  title  = {Meloryn: Learning to Dream a 2D Platformer
-            with a Small Action-Conditioned World Model},
+  title  = {Meloryn: a platformer dreamed by a neural network},
   year   = {2026},
-  note   = {Project page}
+  note   = {Personal project}
 }`;
 
 // Equations as native MathML (rendered by the browser, no math library needed).
@@ -54,10 +53,9 @@ export default function Page() {
               <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.37) % 2.6}s` }} />
             ))}
           </div>
-          <span className="tag">Project page · 2026</span>
+          <span className="tag">Personal project · 2026</span>
           <h1>
-            <span className="accent">Meloryn</span>: Learning to Dream a 2D Platformer with a Small
-            Action-Conditioned World Model
+            <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
           <div className="links">
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
@@ -171,9 +169,10 @@ export default function Page() {
           </div>
           <Monsters />
           <figure style={{ marginTop: 26 }}>
-            <div className="frame"><img className="px" src="/media/world_themes.png" alt="One moment from each of the eight worlds" /></div>
-            <figcaption className="caption"><b>Figure 3.</b> The eight worlds: meadow, night, forest and stone (top);
-              desert, snow, space and the castle (bottom).</figcaption>
+            <div className="frame"><img className="px" src="/media/worlds-dream.gif" alt="The eight worlds, each as the real game above and the model's dream below" /></div>
+            <figcaption className="caption"><b>Figure 3.</b> The eight worlds in the final evaluation: in each pair the real
+              game is on top and the final model&apos;s dream of the same inputs below it. Meadow, night, forest and stone
+              (top row); desert, snow, space and the castle with its boss (bottom row).</figcaption>
           </figure>
           <h3>Data collection</h3>
           <p>
@@ -457,7 +456,7 @@ export default function Page() {
       <footer className="site">
         <div className="wrap">
           <span className="pixel-font">Meloryn · original game, art and model</span>
-          <span>{TITLE.split(":")[0]} project page</span>
+          <span>{TITLE.split(":")[0]} · a personal project</span>
         </div>
       </footer>
     </>
