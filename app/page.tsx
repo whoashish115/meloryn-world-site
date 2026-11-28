@@ -7,6 +7,7 @@ const TITLE = "Meloryn: a platformer dreamed by a neural network";
 
 const BIBTEX = `@misc{meloryn2026,
   title  = {Meloryn: a platformer dreamed by a neural network},
+  author = {Ashish Kumar},
   year   = {2026},
   note   = {Personal project}
 }`;
@@ -53,7 +54,6 @@ export default function Page() {
               <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.37) % 2.6}s` }} />
             ))}
           </div>
-          <span className="tag">Personal project · 2026</span>
           <h1>
             <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
