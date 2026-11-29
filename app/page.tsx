@@ -61,6 +61,7 @@ export default function Page() {
             <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
             <span className="btn ghost" aria-disabled="true">◎ Demo Space (soon)</span>
             <a className="btn" href="#experiments">◆ Results</a>
+            <a className="btn" href="#citation">❝ BibTeX</a>
           </div>
           <p className="tldr">
             <b>TL;DR</b> We build an original platformer, let a scripted player stream unlimited labelled
