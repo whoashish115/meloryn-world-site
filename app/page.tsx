@@ -67,7 +67,7 @@ export default function Page() {
             <b>TL;DR</b> We build an original platformer, let a scripted player stream unlimited labelled
             gameplay into training, and train a 180M-parameter diffusion transformer to draw the next frame from
             your button presses, so the game can be <em>played inside the network</em>. It trained online in
-            about 38 H100-equivalent hours, gets 99.0% of pixels right eight frames ahead, and plays at about 10 frames
+            about 38 H100-equivalent hours (about $110), gets 99.0% of pixels right eight frames ahead, and plays at about 10 frames
             per second on an RTX 3050.
           </p>
         </header>
@@ -101,7 +101,7 @@ export default function Page() {
           <div className="stat"><div className="v"><Counter to={12} /></div><div className="k">actions</div></div>
           <div className="stat"><div className="v"><Counter to={180} suffix="M" /></div><div className="k">parameters</div></div>
           <div className="stat"><div className="v"><Counter to={576} /></div><div className="k">tokens / frame</div></div>
-          <div className="stat"><div className="v"><Counter to={38} /></div><div className="k">H100-equivalent hours</div></div>
+          <div className="stat"><div className="v"><Counter to={38} /></div><div className="k">H100-equivalent hours, about $110</div></div>
           <div className="stat"><div className="v"><Counter to={47} suffix="M" /></div><div className="k">frames seen in training</div></div>
         </Reveal>
 
@@ -112,7 +112,7 @@ export default function Page() {
             Neural world models can stand in for game engines, but most results rely on large compute budgets or
             recorded human play. We study the small end of the spectrum. We introduce <b>Meloryn</b>, an original
             procedurally generated platformer designed to be learned, and train an action-conditioned world model
-            for it end to end online, in about 38 H100-equivalent hours, 29 of them spent on the world model. A
+            for it end to end online, in about 38 H100-equivalent hours (about $110 at RunPod's $2.89 per H100-hour), 29 of them spent on the world model. A
             scripted agent streams an unlimited supply of action-labelled clips directly into training, so no
             dataset is stored. A convolutional tokenizer maps each 256×144 frame to an 8×36×64 latent and decodes
             per-pixel <em>palette</em> logits, keeping pixel art exact. A spatiotemporal diffusion transformer with
@@ -277,7 +277,7 @@ export default function Page() {
         <Reveal as="section" id="training">
           <h2><span className="num">04</span>Training on one GPU</h2>
           <p>
-            Training ran online on one rented GPU, about 38 H100-equivalent hours in all. About 29 of those
+            Training ran online on one rented GPU, about 38 H100-equivalent hours in all (about $110 at RunPod's $2.89 per H100-hour). About 29 of those
             trained the world model, in two phases on the same 180M weights. The coarse phase (one
             token per 16×16 pixels, 16 frames or 0.8 s of memory) learns physics and controls cheaply and ran to
             step 47,445. Its weights were then grown to one token per 8×8 pixels with 32 frames (1.6 s) of memory,
@@ -299,6 +299,7 @@ export default function Page() {
                   <tr><td>GPU</td><td>1 rented GPU, online</td></tr>
                   <tr><td>Compute in all</td><td>about 38 H100-equivalent hours</td></tr>
                   <tr><td>World-model training</td><td>about 29 H100-equivalent hours</td></tr>
+                  <tr><td>Cost, H100-equivalent</td><td>about $110 in all, $84 for the world model ($2.89 per H100-hour, RunPod)</td></tr>
                   <tr><td>Coarse phase</td><td>to step 47,445</td></tr>
                   <tr><td>Fine phase</td><td>to step 183,057 (about 47M frames)</td></tr>
                 </tbody>
