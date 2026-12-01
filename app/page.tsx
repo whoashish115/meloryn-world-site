@@ -54,6 +54,7 @@ export default function Page() {
               <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.37) % 2.6}s` }} />
             ))}
           </div>
+          <img className="hero-girl" src="/media/lumi-chibi.webp" alt="Lumi sitting and thinking" width={200} height={200} />
           <h1>
             <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
