@@ -1,5 +1,5 @@
 import {
-  AttentionMask, CopyButton, Counter, HorizonChart, Monsters, Navbar, NoiseFigure, Reveal, SpriteViewer, TrainingCurve,
+  AttentionMask, CopyButton, HorizonChart, Monsters, Navbar, NoiseFigure, Reveal, SpriteViewer, TrainingCurve,
 } from "./ui";
 import { CURVES } from "./curves";
 
@@ -54,7 +54,7 @@ export default function Page() {
               <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${(i * 0.37) % 2.6}s` }} />
             ))}
           </div>
-          <img className="hero-girl" src="/media/lumi-chibi.webp" alt="Lumi sitting and thinking" width={200} height={200} />
+          <img className="hero-girl" src="/media/lumi-chibi.webp" alt="Lumi sitting and thinking" width={159} height={220} />
           <h1>
             <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
@@ -99,11 +99,12 @@ export default function Page() {
 
         <Reveal className="stats">
           <div className="stat"><div className="v">256×144</div><div className="k">pixels per frame</div></div>
-          <div className="stat"><div className="v"><Counter to={12} /></div><div className="k">actions</div></div>
-          <div className="stat"><div className="v"><Counter to={180} suffix="M" /></div><div className="k">parameters</div></div>
-          <div className="stat"><div className="v"><Counter to={576} /></div><div className="k">tokens / frame</div></div>
-          <div className="stat"><div className="v"><Counter to={38} /></div><div className="k">H100-equivalent hours, about $110</div></div>
-          <div className="stat"><div className="v"><Counter to={47} suffix="M" /></div><div className="k">frames seen in training</div></div>
+          <div className="stat"><div className="v">12</div><div className="k">actions</div></div>
+          <div className="stat"><div className="v">180M</div><div className="k">parameters</div></div>
+          <div className="stat"><div className="v">576</div><div className="k">tokens / frame</div></div>
+          <div className="stat"><div className="v">38</div><div className="k">H100-equivalent hours</div></div>
+          <div className="stat"><div className="v">$110</div><div className="k">training cost, H100-equivalent</div></div>
+          <div className="stat"><div className="v">95M</div><div className="k">frames seen in training</div></div>
         </Reveal>
 
         {/* ------------------------------------------------------------------ abstract */}
@@ -119,7 +120,7 @@ export default function Page() {
             per-pixel <em>palette</em> logits, keeping pixel art exact. A spatiotemporal diffusion transformer with
             causal temporal attention predicts the next latent from the previous frames and the player&apos;s
             action; it is trained with rectified flow and per-frame noise levels in the style of diffusion
-            forcing, first with coarse tokens and then grown to finer tokens and 32 frames of memory, and samples
+            forcing, first with coarse tokens and then grown to finer tokens and 31 frames of memory, and samples
             interactively from a cached context. The final model gets 99.76% of pixels right one frame ahead and
             99.0% eight frames ahead, gets 99.1% of the pixels around the heroine right four frames ahead, reacts to
             the keys about like the real game, and plays at about 10 frames per second on an RTX 3050 with two
@@ -127,7 +128,7 @@ export default function Page() {
           </p>
           <h3>Contributions</h3>
           <ul className="clean">
-            <li>An original, deterministic, headless 2D platformer that generates ~4,000 labelled frames per second per CPU core.</li>
+            <li>An original, deterministic, headless 2D platformer that generates about 3,400 labelled frames per second on one CPU core.</li>
             <li>A palette-classification frame tokenizer, designed to keep decoded pixel art free of blur.</li>
             <li>A compact causal diffusion transformer world model with cached context for interactive play.</li>
             <li>A resumable two-phase training recipe for one rented GPU, with scripts for a RunPod H100.</li>
@@ -163,7 +164,7 @@ export default function Page() {
                   <tr><td>Level length</td><td>80–125 tiles</td></tr>
                   <tr><td>Worlds</td><td>8, the last with a boss</td></tr>
                   <tr><td>Monsters</td><td>7 kinds + the boss</td></tr>
-                  <tr><td>Simulation</td><td>~4,000 frames/s/core</td></tr>
+                  <tr><td>Simulation</td><td>about 3,400 frames/s on one CPU core</td></tr>
                 </tbody>
               </table>
             </div>
@@ -242,8 +243,8 @@ export default function Page() {
             random prefix of nearly clean context frames (t &lt; 0.1) and independent logit-normal noise on the rest;
             the loss is applied to the noised frames. This is meant to match play (clean history, noisy next frame)
             while training robustness to the model&apos;s own imperfect history. Actions are dropped 10% of the time,
-            enabling classifier-free guidance on control. Latent cells that contain the heroine, monsters or motes (0.6% of
-            the picture) get nine times the weight of the others.
+            enabling classifier-free guidance on control. Latent cells that held the heroine, monsters or motes one frame earlier get nine times
+            the weight of the others.
           </p>
           <figure>
             <NoiseFigure />
@@ -280,13 +281,13 @@ export default function Page() {
           <p>
             Training ran online on one rented GPU, about 38 H100-equivalent hours in all (about $110 at RunPod's $2.89 per H100-hour). About 29 of those
             trained the world model, in two phases on the same 180M weights. The coarse phase (one
-            token per 16×16 pixels, 16 frames or 0.8 s of memory) learns physics and controls cheaply and ran to
-            step 47,445. Its weights were then grown to one token per 8×8 pixels with 32 frames (1.6 s) of memory,
+            token per 16×16 pixels, 15 frames or 0.75 s of memory) learns physics and controls cheaply and ran to
+            step 47,445. Its weights were then grown to one token per 8×8 pixels with 31 frames (1.55 s) of memory,
             enough to hold Lumi&apos;s 24-frame invulnerability, and the fine phase ran to step 183,057 (about 47
             million frames), ending with a learning-rate cool-down.
           </p>
           <p>
-            From 4.5 h into the coarse phase and 8 h into the fine phase, 30% of the steps started from the
+            From 7 h into the coarse phase and 5 h into the fine phase, 30% of the steps started from the
             model&apos;s own dreamed frames, so errors do not pile up in play. Training ran as a service on the
             server: it resumed after crashes, made backups, and deleted the server once the final backup was
             verified.
@@ -316,7 +317,7 @@ export default function Page() {
                   <tr><td>Batch</td><td>coarse 64 clips × 16 frames, fine 8 clips × 32 frames</td></tr>
                   <tr><td>Precision</td><td>bf16</td></tr>
                   <tr><td>EMA</td><td>0.9999</td></tr>
-                  <tr><td>Own-frame steps</td><td>30% (from 4.5 h coarse, 8 h fine)</td></tr>
+                  <tr><td>Own-frame steps</td><td>30% (from 7 h coarse, 5 h fine)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -393,7 +394,7 @@ export default function Page() {
                 <tr><td>1</td><td className="num">0.25</td><td>an empty road after a few seconds</td><td className="num">15.2</td></tr>
                 <tr><td><b>2 (used)</b></td><td className="num"><b>6.3</b></td><td>flowers, monsters and motes keep coming</td><td className="num"><b>10.5</b></td></tr>
                 <tr><td>3</td><td className="num">4.1</td><td>busiest, but the floor broke up after 20 s</td><td className="num">7.9</td></tr>
-                <tr><td>1 and 2, alternating</td><td className="num">0.25</td><td>as empty as 1 step</td><td className="num">≈12</td></tr>
+                <tr><td>1 and 2, alternating</td><td className="num">0.25</td><td>as empty as 1 step</td><td className="num">not measured</td></tr>
               </tbody>
             </table>
           </div>
@@ -424,9 +425,9 @@ export default function Page() {
           <h2><span className="num">07</span>Limitations</h2>
           <p>
             The final model drifts when it looks far ahead: 32 frames (1.6 s) ahead only 87.4% of pixels are
-            right, which is beyond what fits in its memory, and with no memory past 1.6 s scrolling back can show a
-            different level. In free play it rarely draws the heart pick-ups (0 per picture; the real game has
-            0.29), and the score counter can drift. With two drawing steps it runs at about 10 frames per second on
+            right, which is beyond what fits in its memory, and with no memory past about 1.5 s scrolling back can show a
+            different level. In free play with two drawing steps it draws heart pick-ups about half as often as the real
+            game (0.14 against 0.29 per picture), and the score counter can drift. With two drawing steps it runs at about 10 frames per second on
             an RTX 3050, half the game&apos;s 20; one step is faster but empties the world. The environment is simple by design. No further training is
             planned: the last hourly tests had flattened.
           </p>

@@ -94,8 +94,8 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 
 /* ---- hero ------------------------------------------------------------------------- */
 .hero { position: relative; text-align: center; padding: 26px 0 18px; }
-.hero-girl { display: block; width: 200px; height: auto; margin: 0 auto -4px; position: relative; }
-@media (max-width: 760px) { .hero-girl { width: 150px; } }
+.hero-girl { display: block; height: 220px; width: auto; margin: 0 auto 2px; position: relative; }
+@media (max-width: 760px) { .hero-girl { height: 170px; } }
 .hero h1 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.15; margin: 14px auto 14px; max-width: 860px; }
 .hero h1 .accent { color: var(--accent); }
 .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 8px; }
@@ -126,11 +126,11 @@ figure { margin: 0; }
 .native .note .label { display: block; color: var(--ink); font-size: 16px; }
 
 /* ---- stats -------------------------------------------------------------------------- */
-.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 38px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin: 38px 0 0; }
 .stat { background: var(--paper); border: 1px solid var(--rule); padding: 12px 10px; text-align: center; }
 .stat .v { font-family: var(--font-body), sans-serif; font-weight: 800; font-size: 21px; color: var(--accent); line-height: 1.2; }
 .stat .k { font-size: 12px; color: var(--ink-soft); line-height: 1.3; margin-top: 4px; }
-@media (max-width: 760px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---- sections ----------------------------------------------------------------------- */
 section { margin-top: 60px; }
