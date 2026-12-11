@@ -9,7 +9,7 @@ const BIBTEX = `@misc{meloryn2026,
   title  = {Meloryn: a platformer dreamed by a neural network},
   author = {Ashish Kumar},
   year   = {2026},
-  note   = {Personal project}
+  url    = {https://github.com/whoashish115/meloryn-world}
 }`;
 
 // Equations as native MathML (rendered by the browser, no math library needed).
@@ -161,7 +161,7 @@ export default function Page() {
                   <tr><td>Frame rate</td><td>20 fps</td></tr>
                   <tr><td>Actions</td><td>12 = move {"{none, ←, →}"} × jump × slash</td></tr>
                   <tr><td>Palette</td><td>252 colors</td></tr>
-                  <tr><td>Level length</td><td>80–125 tiles</td></tr>
+                  <tr><td>Level length</td><td>80 to 125 tiles</td></tr>
                   <tr><td>Worlds</td><td>8, the last with a boss</td></tr>
                   <tr><td>Monsters</td><td>7 kinds + the boss</td></tr>
                   <tr><td>Simulation</td><td>about 3,400 frames/s on one CPU core</td></tr>
