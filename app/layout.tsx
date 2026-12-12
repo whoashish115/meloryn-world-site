@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   title: "Meloryn",
   description:
-    "Meloryn: learning to dream a 2D platformer with a small action-conditioned diffusion world model.",
+    "Meloryn: an original 2D platformer, dreamed frame by frame by a 180M-parameter world model.",
   icons: { icon: "/media/icon.png" },
 };
 

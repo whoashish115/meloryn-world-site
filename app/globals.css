@@ -120,7 +120,7 @@ figure { margin: 0; }
 .native { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
 .native .arrow-up { font-family: var(--font-pixel), monospace; color: var(--accent-2); font-size: 26px; animation: bob 1.2s steps(2) infinite; }
 @keyframes bob { 50% { transform: translateY(-5px); } }
-.native .one-to-one { width: 256px; height: 144px; border: 2px solid var(--ink); line-height: 0; flex: none; }
+.native .one-to-one { width: 256px; height: 144px; box-sizing: content-box; border: 2px solid var(--ink); line-height: 0; flex: none; }   /* the border sits outside the 256x144 picture */
 .native .one-to-one img { width: 256px; height: 144px; display: block; image-rendering: pixelated; }
 .native .note { max-width: 300px; font-size: 13px; color: var(--ink-soft); text-align: left; }
 .native .note .label { display: block; color: var(--ink); font-size: 16px; }
