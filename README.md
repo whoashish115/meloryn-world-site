@@ -1,16 +1,7 @@
-<h1 align="center">Meloryn: project page</h1>
+# Meloryn project page
 
-<p align="center">The website for Meloryn, an original 2D platformer dreamed frame by frame by a 180M-parameter world model.</p>
-
-<p align="center">
-  <a href="https://github.com/whoashish115/meloryn-world">Code</a> ·
-  <a href="https://huggingface.co/whoashish115/Meloryn-180M">Model</a> ·
-  <a href="https://huggingface.co/spaces/whoashish115/Meloryn">Space</a> ·
-  <a href="https://wandb.ai/whoashish115/meloryn">Weights &amp; Biases</a> ·
-  <a href="https://huggingface.co/collections/whoashish115/meloryn-6b099479117a4352e659617c">Collection</a>
-</p>
-
-<p align="center"><img src="public/media/worlds-dream.gif" alt="All eight worlds: the real game above, the model's dream below" width="100%"></p>
+The website for [Meloryn](https://github.com/whoashish115/meloryn-world), an original 2D platformer dreamed frame by
+frame by a 180M-parameter world model.
 
 ## Run
 
