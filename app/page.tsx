@@ -59,8 +59,8 @@ export default function Page() {
             <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
           <div className="links">
-            <span className="btn ghost" aria-disabled="true">⌁ Code (soon)</span>
-            <span className="btn ghost" aria-disabled="true">◎ Demo Space (soon)</span>
+            <a className="btn" href="https://github.com/whoashish115/meloryn-world" target="_blank" rel="noopener">⌁ Code</a>
+            <a className="btn" href="https://huggingface.co/spaces/whoashish115/Meloryn" target="_blank" rel="noopener">◎ Demo Space</a>
             <a className="btn" href="#experiments">◆ Results</a>
             <a className="btn" href="#citation">❝ BibTeX</a>
           </div>
