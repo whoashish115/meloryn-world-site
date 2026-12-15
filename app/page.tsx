@@ -459,7 +459,7 @@ export default function Page() {
       <footer className="site">
         <div className="wrap">
           <span className="pixel-font">Meloryn · original game, art and model</span>
-          <span>{TITLE.split(":")[0]} · a personal project</span>
+          <span>2026</span>
         </div>
       </footer>
     </>
