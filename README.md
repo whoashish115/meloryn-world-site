@@ -1,4 +1,4 @@
-# Meloryn project page
+# Meloryn
 
 The website for [Meloryn](https://github.com/whoashish115/meloryn-world), an original 2D platformer dreamed frame by
 frame by a 180M-parameter world model. It presents the game, the model, how it was trained and what it achieves, on a
