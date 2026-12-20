@@ -60,7 +60,7 @@ export default function Page() {
           </h1>
           <div className="links">
             <a className="btn" href="https://github.com/whoashish115/meloryn-world" target="_blank" rel="noopener">⌁ Code</a>
-            <a className="btn" href="https://huggingface.co/spaces/whoashish115/Meloryn" target="_blank" rel="noopener">◎ Demo Space</a>
+            <a className="btn" href="https://huggingface.co/spaces/whoashish115/Meloryn-World" target="_blank" rel="noopener">◎ Demo Space</a>
             <a className="btn" href="#experiments">◆ Results</a>
             <a className="btn" href="#citation">❝ BibTeX</a>
           </div>
