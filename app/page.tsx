@@ -344,7 +344,9 @@ export default function Page() {
         <Reveal as="section" id="experiments">
           <h2><span className="num">05</span>Experiments</h2>
           <p>
-            Every number below comes from <code>wm.evaluate</code> on the final checkpoints (27 Nov 2026).
+            Every number below comes from <code>wm.evaluate</code> on the final checkpoints (27 Nov 2026). The complete
+            evaluation, with every metric for both models and the test protocol, is in the{" "}
+            <a href="https://github.com/whoashish115/meloryn-world/blob/main/docs/REPORT.md#full-evaluation" target="_blank" rel="noopener">technical report</a>.
             <em> Coarse</em> is the model at the end of its first phase; <em>fine</em> is the final model, grown
             from it.
           </p>
