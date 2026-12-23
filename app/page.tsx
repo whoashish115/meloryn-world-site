@@ -22,19 +22,20 @@ const RESULTS: { name: string; color: string; points: [number, number][] }[] = [
   { name: "Fine (sharp, final)", color: "var(--accent)", points: [[1, 0.9976], [8, 0.99], [32, 0.874]] },
 ];
 
-const REFS = [
-  "D. Ha and J. Schmidhuber. World Models. arXiv:1803.10122, 2018.",
-  "D. Valevski, Y. Leviathan, M. Arar, S. Fruchter. Diffusion Models Are Real-Time Game Engines. arXiv:2408.14837, 2024.",
-  "E. Alonso, A. Jelley, V. Micheli, A. Kanervisto, A. Storkey, T. Pearce, F. Fleuret. Diffusion for World Modeling: Visual Details Matter in Atari. NeurIPS, 2024.",
-  "J. Bruce et al. Genie: Generative Interactive Environments. ICML, 2024.",
-  "Decart and Etched. Oasis: A Universe in a Transformer. Technical report, 2024.",
-  "V. Micheli, E. Alonso, F. Fleuret. Transformers are Sample-Efficient World Models. ICLR, 2023.",
-  "B. Chen, D. Martí Monsó, Y. Du, M. Simchowitz, R. Tedrake, V. Sitzmann. Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion. NeurIPS, 2024.",
-  "W. Peebles and S. Xie. Scalable Diffusion Models with Transformers. ICCV, 2023.",
-  "Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, M. Le. Flow Matching for Generative Modeling. ICLR, 2023.",
-  "X. Liu, C. Gong, Q. Liu. Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow. ICLR, 2023.",
-  "J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, Y. Liu. RoFormer: Enhanced Transformer with Rotary Position Embedding. arXiv:2104.09864, 2021.",
-  "D. P. Kingma and M. Welling. Auto-Encoding Variational Bayes. ICLR, 2014.",
+// [authors, title, where, link]; every link checked against the paper's own page (23 Dec 2026)
+const REFS: [string, string, string, string][] = [
+  ["D. Ha and J. Schmidhuber", "World Models", "arXiv:1803.10122, 2018", "https://arxiv.org/abs/1803.10122"],
+  ["D. Valevski, Y. Leviathan, M. Arar, S. Fruchter", "Diffusion Models Are Real-Time Game Engines", "arXiv:2408.14837, 2024", "https://arxiv.org/abs/2408.14837"],
+  ["E. Alonso, A. Jelley, V. Micheli, A. Kanervisto, A. Storkey, T. Pearce, F. Fleuret", "Diffusion for World Modeling: Visual Details Matter in Atari", "NeurIPS, 2024", "https://arxiv.org/abs/2405.12399"],
+  ["J. Bruce et al.", "Genie: Generative Interactive Environments", "ICML, 2024", "https://arxiv.org/abs/2402.15391"],
+  ["Decart and Etched", "Oasis: A Universe in a Transformer", "Technical report, 2024", "https://oasis-model.github.io/"],
+  ["V. Micheli, E. Alonso, F. Fleuret", "Transformers are Sample-Efficient World Models", "ICLR, 2023", "https://arxiv.org/abs/2209.00588"],
+  ["B. Chen, D. Martí Monsó, Y. Du, M. Simchowitz, R. Tedrake, V. Sitzmann", "Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion", "NeurIPS, 2024", "https://arxiv.org/abs/2407.01392"],
+  ["W. Peebles and S. Xie", "Scalable Diffusion Models with Transformers", "ICCV, 2023", "https://arxiv.org/abs/2212.09748"],
+  ["Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel, M. Le", "Flow Matching for Generative Modeling", "ICLR, 2023", "https://arxiv.org/abs/2210.02747"],
+  ["X. Liu, C. Gong, Q. Liu", "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow", "ICLR, 2023", "https://arxiv.org/abs/2209.03003"],
+  ["J. Su, Y. Lu, S. Pan, A. Murtadha, B. Wen, Y. Liu", "RoFormer: Enhanced Transformer with Rotary Position Embedding", "arXiv:2104.09864, 2021", "https://arxiv.org/abs/2104.09864"],
+  ["D. P. Kingma and M. Welling", "Auto-Encoding Variational Bayes", "ICLR, 2014", "https://arxiv.org/abs/1312.6114"],
 ];
 const C = ({ n }: { n: number }) => <a className="cite" href={`#ref-${n}`}>[{n}]</a>;
 
@@ -67,7 +68,7 @@ export default function Page() {
           <p className="tldr">
             <b>TL;DR</b> We build an original platformer, let a scripted player stream unlimited labelled
             gameplay into training, and train a 180M-parameter diffusion transformer to draw the next frame from
-            your button presses, so the game can be <em>played inside the network</em>. It trained online in
+            your button presses, so the game can be <em>played inside the network</em>. It trained on online cloud GPUs in
             about 38 H100-equivalent hours (about $110), gets 99.0% of pixels right eight frames ahead, and plays at about 10 frames
             per second on an RTX 3050.
           </p>
@@ -114,7 +115,7 @@ export default function Page() {
             Neural world models can stand in for game engines, but most results rely on large compute budgets or
             recorded human play. We study the small end of the spectrum. We introduce <b>Meloryn</b>, an original
             procedurally generated platformer designed to be learned, and train an action-conditioned world model
-            for it end to end online, in about 38 H100-equivalent hours (about $110 at RunPod's $2.89 per H100-hour), 29 of them spent on the world model. A
+            for it end to end on online cloud GPUs, in about 38 H100-equivalent hours (about $110 at $2.89 per H100-hour), 29 of them spent on the world model. A
             scripted agent streams an unlimited supply of action-labelled clips directly into training, so no
             dataset is stored. A convolutional tokenizer maps each 256×144 frame to an 8×36×64 latent and decodes
             per-pixel <em>palette</em> logits, keeping pixel art exact. A spatiotemporal diffusion transformer with
@@ -131,7 +132,7 @@ export default function Page() {
             <li>An original, deterministic, headless 2D platformer that generates about 3,400 labelled frames per second on one CPU core.</li>
             <li>A palette-classification frame tokenizer, designed to keep decoded pixel art free of blur.</li>
             <li>A compact causal diffusion transformer world model with cached context for interactive play.</li>
-            <li>A resumable two-phase training recipe for one rented GPU, with scripts for a RunPod H100.</li>
+            <li>A resumable two-phase training recipe for a cloud GPU, with scripts for a RunPod H100.</li>
             <li>An evaluation of fidelity, controllability, game events and speed, with the final numbers on this page.</li>
           </ul>
         </Reveal>
@@ -279,7 +280,7 @@ export default function Page() {
         <Reveal as="section" id="training">
           <h2><span className="num">04</span>Training on one GPU</h2>
           <p>
-            Training ran online on one rented GPU, about 38 H100-equivalent hours in all (about $110 at RunPod's $2.89 per H100-hour). About 29 of those
+            Training ran on online cloud GPUs, about 38 H100-equivalent hours in all (about $110 at $2.89 per H100-hour). About 29 of those
             trained the world model, in two phases on the same 180M weights. The coarse phase (one
             token per 16×16 pixels, 15 frames or 0.75 s of memory) learns physics and controls cheaply and ran to
             step 47,445. Its weights were then grown to one token per 8×8 pixels with 31 frames (1.55 s) of memory,
@@ -298,10 +299,10 @@ export default function Page() {
                 <caption><b>Table 3.</b> Compute used.</caption>
                 <thead><tr><th>Item</th><th>Value</th></tr></thead>
                 <tbody>
-                  <tr><td>GPU</td><td>1 rented GPU, online</td></tr>
+                  <tr><td>GPUs</td><td>online cloud GPUs</td></tr>
                   <tr><td>Compute in all</td><td>about 38 H100-equivalent hours</td></tr>
                   <tr><td>World-model training</td><td>about 29 H100-equivalent hours</td></tr>
-                  <tr><td>Cost, H100-equivalent</td><td>about $110 in all, $84 for the world model ($2.89 per H100-hour, RunPod)</td></tr>
+                  <tr><td>Cost, H100-equivalent</td><td>about $110 in all, $84 for the world model ($2.89 per H100-hour)</td></tr>
                   <tr><td>Coarse phase</td><td>to step 47,445</td></tr>
                   <tr><td>Fine phase</td><td>to step 183,057 (about 47M frames)</td></tr>
                 </tbody>
@@ -454,7 +455,9 @@ export default function Page() {
         <Reveal as="section" id="references">
           <h2><span className="num">10</span>References</h2>
           <ol className="refs">
-            {REFS.map((r, i) => <li key={i} id={`ref-${i + 1}`}><span>{r}</span></li>)}
+            {REFS.map(([who, title, where, url], i) => (
+              <li key={i} id={`ref-${i + 1}`}><span>{who}. <a href={url} target="_blank" rel="noopener">{title}</a>. {where}.</span></li>
+            ))}
           </ol>
         </Reveal>
       </main>
