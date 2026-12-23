@@ -74,3 +74,7 @@ npm run serve    # previews the build at http://localhost:3124
 ```
 
 The `out/` folder can be served by any static host.
+
+## License
+
+Released under the [Apache License 2.0](LICENSE).
