@@ -61,10 +61,10 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
   box-shadow: 0 2px 14px rgba(20, 18, 40, 0.06);
   transition: background-color 300ms ease;
 }
-.navbar-inner { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 22px; }
+.navbar-inner { max-width: 920px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 22px; }
 .brand img { width: 28px; height: 28px; }
-.nav-links { display: flex; gap: 18px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.nav-links { display: flex; gap: 12px; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .nav-links::-webkit-scrollbar { display: none; }
 .nav-link { position: relative; color: var(--ink-soft); text-decoration: none; font-size: 16px; white-space: nowrap; padding: 4px 0; }
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--accent-2);
@@ -73,6 +73,8 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
 .progress { position: absolute; left: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2));
   transform-origin: left; width: 100%; }
+/* every section link fits: below 940 px the name beside the logo goes (the title is right under it) and links get smaller */
+@media (max-width: 940px) { .brand-name { display: none; } .nav-link { font-size: 14px; } }
 @media (max-width: 760px) { .nav-links { display: none; } .navbar-inner { justify-content: space-between; } }
 
 /* ---- buttons / tags --------------------------------------------------------------- */
@@ -228,6 +230,8 @@ math[display="block"] { margin: 12px 0 16px; font-size: 1.08em; }
 .refs { font-size: 13px; line-height: 1.4; padding-left: 0; margin: 0; list-style: none; counter-reset: ref; }
 .refs li { display: grid; grid-template-columns: 34px 1fr; margin: 3px 0; color: var(--ink-soft); }
 .refs li::before { counter-increment: ref; content: "[" counter(ref) "]"; color: var(--accent); font-family: var(--font-mono), monospace; }
+.refs a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.refs a:hover { text-decoration-color: var(--accent-2); }
 .cite { font-family: var(--font-mono), monospace; font-size: 0.82em; text-decoration: none; }
 pre.bib { margin: 0; padding: 16px; overflow-x: auto; background: var(--code-bg); border: 2px solid var(--ink);
   font-family: var(--font-mono), monospace; font-size: 12.5px; line-height: 1.55; }

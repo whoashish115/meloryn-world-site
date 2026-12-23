@@ -36,7 +36,7 @@ export function Navbar() {
       <div className="navbar-inner">
         <a className="brand" href="#top">
           <img className="px" src="/media/icon.png" alt="" />
-          Meloryn
+          <span className="brand-name">Meloryn</span>
         </a>
         <nav className="nav-links" aria-label="Sections">
           {SECTIONS.map(([id, label]) => (
