@@ -69,7 +69,7 @@ export function ThemeToggle() {
   };
   return (
     <button className="btn small" onClick={flip} aria-label={`Switch to ${theme === "day" ? "night" : "day"} mode`}>
-      {theme === "day" ? "☾ Night" : "☀ Day"}
+      {theme === "day" ? <><PixelIcon name="moon" />Night</> : <><PixelIcon name="sun" />Day</>}
     </button>
   );
 }
@@ -246,29 +246,57 @@ export function NoiseFigure() {
   );
 }
 
+/* Small pixel icons for the buttons, drawn on the same 2-px grid as the rest of the page. */
+const ICONS = {
+  code: ["......#....", "..#...#.#..", ".#...#...#.", "#....#....#", ".#...#...#.", "..#.#...#..", "....#......"],
+  play: ["#......", "###....", "#####..", "#######", "#####..", "###....", "#......"],
+  chart: [".....#.", ".....#.", "...#.#.", "...#.#.", ".#.#.#.", ".#.#.#.", "#######"],
+  quote: ["##.##", "##.##", ".#..#", "#..#."],
+  moon: ["..###..", ".###...", "###....", "###....", "###....", ".###...", "..###.."],
+  sun: ["...#...", ".#...#.", "..###..", "#.###.#", "..###..", ".#...#.", "...#..."],
+};
+
+export function PixelIcon({ name }: { name: keyof typeof ICONS }) {
+  const rows = ICONS[name];
+  return (
+    <svg width={rows[0].length * 2} height={rows.length * 2} viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+      shapeRendering="crispEdges" aria-hidden="true">
+      {rows.flatMap((r, y) => [...r].map((c, x) =>
+        c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill="currentColor" /> : null))}
+    </svg>
+  );
+}
+
 /* ---------- causal temporal attention mask ------------------------------------------------- */
 export function AttentionMask() {
-  const [row, setRow] = useState<number | null>(11);
   const N = 16;
+  const [row, setRow] = useState(11);
+  const frames = Array.from({ length: N }, (_, i) => i);
   return (
-    <div>
-      <div className="mask" onMouseLeave={() => setRow(11)} aria-label="Causal attention mask">
-        {Array.from({ length: N * N }, (_, k) => {
-          const i = Math.floor(k / N), j = k % N;
-          const on = j <= i;
-          return (
-            <div
-              key={k}
-              className={`${on ? "on" : ""}${row === i ? " hl-row" : ""}${row === i && on ? " hl" : ""}`}
-              onMouseEnter={() => setRow(i)}
-            />
-          );
-        })}
+    <div className="attn">
+      <div className="attn-x">frame it attends to &rarr;</div>
+      <div className="attn-body">
+        <div className="attn-y">frame being drawn &rarr;</div>
+        <div className="mask" onMouseLeave={() => setRow(11)} role="img"
+          aria-label={`Causal attention: frame ${row + 1} attends to frames 1 to ${row + 1}`}>
+          <span />
+          {frames.map((j) => (
+            <span key={`x${j}`} className={`tick${j <= row ? " in" : ""}`}>{j + 1}</span>
+          ))}
+          {frames.map((i) => [
+            <span key={`y${i}`} className={`tick${i === row ? " hl" : ""}`} onMouseEnter={() => setRow(i)}>{i + 1}</span>,
+            ...frames.map((j) => (
+              <div key={`${i}-${j}`} className={`${j <= i ? "on" : ""}${i === row && j <= i ? " hl" : ""}`}
+                onMouseEnter={() => setRow(i)} />
+            )),
+          ])}
+        </div>
       </div>
-      <p className="caption">
-        Hover a row: frame <b>{(row ?? 0) + 1}</b> attends to frames 1–{(row ?? 0) + 1} and never to the future,
-        so past frames can be cached while a new frame is denoised.
-      </p>
+      <div className="legend">
+        <span><i className="sw" style={{ background: "color-mix(in srgb, var(--accent) 45%, var(--paper))" }} />attends</span>
+        <span><i className="sw" style={{ background: "var(--rule)" }} />masked: a future frame</span>
+        <span><i className="sw" style={{ background: "var(--accent-2)" }} />row {row + 1}: frames 1&ndash;{row + 1}</span>
+      </div>
     </div>
   );
 }

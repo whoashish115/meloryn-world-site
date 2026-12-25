@@ -162,7 +162,7 @@ td:first-child { color: var(--ink-soft); }
 ul.clean { padding-left: 22px; margin: 0 0 14px; }
 ul.clean li { margin: 4px 0; line-height: 1.5; }
 ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin: 18px 0 22px; }
 @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
 .card { background: var(--paper); border: 1px solid var(--rule); padding: 18px; }
 
@@ -210,11 +210,18 @@ ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px;
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--ink-soft); margin: 12px 0; align-items: center; }
 .sw { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); vertical-align: -2px; margin-right: 6px; }
 
-.mask { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; max-width: 360px; }
+.attn { max-width: 400px; }
+.attn-x { font-size: 12px; color: var(--ink-soft); margin: 0 0 4px 44px; }
+.attn-body { display: flex; gap: 6px; }
+.attn-y { writing-mode: vertical-rl; font-size: 12px; color: var(--ink-soft); margin-top: 22px; }
+.mask { flex: 1; display: grid; grid-template-columns: 18px repeat(16, 1fr); gap: 2px; }
 .mask div { aspect-ratio: 1; background: var(--rule); transition: background-color 120ms; }
 .mask div.on { background: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
 .mask div.on.hl { background: var(--accent-2); }
-.mask div.hl-row:not(.on) { background: color-mix(in srgb, var(--rule) 60%, var(--accent-2) 12%); }
+.mask .tick { font-family: var(--font-mono), monospace; font-size: 9.5px; color: var(--muted); display: flex;
+  align-items: center; justify-content: center; line-height: 1; }
+.mask .tick.in, .mask .tick.hl { color: var(--accent-2); }
+.mask .tick.hl { font-weight: 700; }
 
 /* ---- training curves ------------------------------------------------------------------ */
 .curves { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -253,7 +260,8 @@ pre.bib { margin: 0; padding: 16px; overflow-x: auto; background: var(--code-bg)
 
 footer.site { margin-top: 90px; background: var(--nav); border-top: 1px solid var(--rule); }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 20px;
-  font-size: 15px; color: var(--ink-soft); }
+  font-size: 13px; color: var(--ink-soft); align-items: center; }
+footer.site .pixel-font { font-size: 17px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

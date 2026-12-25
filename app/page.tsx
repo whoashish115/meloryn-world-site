@@ -1,5 +1,5 @@
 import {
-  AttentionMask, CopyButton, HorizonChart, Monsters, Navbar, NoiseFigure, Reveal, SpriteViewer, TrainingCurve,
+  AttentionMask, CopyButton, HorizonChart, Monsters, Navbar, NoiseFigure, PixelIcon, Reveal, SpriteViewer, TrainingCurve,
 } from "./ui";
 import { CURVES } from "./curves";
 
@@ -60,10 +60,10 @@ export default function Page() {
             <span className="accent">Meloryn</span>: a platformer dreamed by a neural network
           </h1>
           <div className="links">
-            <a className="btn" href="https://github.com/whoashish115/meloryn-world" target="_blank" rel="noopener">⌁ Code</a>
-            <a className="btn" href="https://huggingface.co/spaces/whoashish115/Meloryn-World" target="_blank" rel="noopener">◎ Demo Space</a>
-            <a className="btn" href="#experiments">◆ Results</a>
-            <a className="btn" href="#citation">❝ BibTeX</a>
+            <a className="btn" href="https://github.com/whoashish115/meloryn-world" target="_blank" rel="noopener"><PixelIcon name="code" />Code</a>
+            <a className="btn" href="https://huggingface.co/spaces/whoashish115/Meloryn-World" target="_blank" rel="noopener"><PixelIcon name="play" />Demo Space</a>
+            <a className="btn" href="#experiments"><PixelIcon name="chart" />Results</a>
+            <a className="btn" href="#citation"><PixelIcon name="quote" />BibTeX</a>
           </div>
           <p className="tldr">
             <b>TL;DR</b> We build an original platformer, let a scripted player stream unlimited labelled
@@ -225,6 +225,11 @@ export default function Page() {
           <div className="grid2">
             <figure>
               <AttentionMask />
+              <figcaption className="caption">
+                <b>Figure 5.</b> Causal temporal attention, drawn for 16 frames (the final model uses 32: 31 remembered
+                frames and the new one). Each frame attends to itself and earlier frames, never to the future, so past
+                frames are cached while a new frame is denoised. Hover a row to follow one frame.
+              </figcaption>
             </figure>
             <div>
               <h3 style={{ marginTop: 0 }}>3.3 Objective</h3>
@@ -250,7 +255,7 @@ export default function Page() {
           <figure>
             <NoiseFigure />
             <figcaption className="caption">
-              <b>Figure 5.</b> One training clip (real frames) with sampled noise levels. Outlined frames are context;
+              <b>Figure 6.</b> One training clip (real frames) with sampled noise levels. Outlined frames are context;
               the rest are denoised.
             </figcaption>
           </figure>
@@ -334,7 +339,7 @@ export default function Page() {
               <span><i className="sw" style={{ background: "var(--accent)" }} />validation loss</span>
               <span><i className="sw" style={{ background: "var(--accent-2)" }} />validation loss on the first game (2 worlds)</span>
             </div>
-            <figcaption className="caption"><b>Figure 6.</b> Training curves as logged to Weights &amp; Biases, log scale.
+            <figcaption className="caption"><b>Figure 7.</b> Training curves as logged to Weights &amp; Biases, log scale.
               The coarse phase began on the first version of the game (day and night only); at step 16,651 the game grew
               to eight worlds and the validation set changed with it, so the loss jumps and falls again. The fine phase
               starts from the grown coarse weights and ends at 0.0270.</figcaption>
@@ -368,7 +373,7 @@ export default function Page() {
           <div className="grid2" style={{ marginTop: 26 }}>
             <figure>
               <HorizonChart series={RESULTS} yMin={0.8} />
-              <figcaption className="caption"><b>Figure 7.</b> Fraction of pixels identical to the real game, k frames
+              <figcaption className="caption"><b>Figure 8.</b> Fraction of pixels identical to the real game, k frames
                 after the context, using the real actions. The fine model is ahead up to 8 frames;
                 at 32 frames (1.6 s) it drifts more than the coarse one.</figcaption>
             </figure>
