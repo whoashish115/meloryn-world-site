@@ -110,7 +110,7 @@ code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: 
 
 /* ---- hero ------------------------------------------------------------------------- */
 .hero { position: relative; text-align: center; padding: 26px 0 18px; }
-.hero-girl { display: block; height: 220px; width: auto; margin: 0 auto 2px; position: relative; }
+.hero-girl { display: block; height: 220px; width: auto; margin: 0 auto 2px; position: relative; filter: saturate(0.78); }
 @media (max-width: 760px) { .hero-girl { height: 170px; } }
 .hero h1 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.15; margin: 14px auto 14px; max-width: 860px; }
 .hero h1 .accent { color: var(--accent); }
@@ -259,7 +259,7 @@ pre.bib { margin: 0; padding: 16px; overflow-x: auto; background: var(--code-bg)
 .bib-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 
 footer.site { margin-top: 90px; background: var(--nav); border-top: 1px solid var(--rule); }
-footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 20px;
+footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 6px 20px; min-height: 54px; box-sizing: border-box;
   font-size: 13px; color: var(--ink-soft); align-items: center; }
 footer.site .pixel-font { font-size: 17px; }
 
