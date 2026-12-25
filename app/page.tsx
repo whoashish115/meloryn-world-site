@@ -172,7 +172,10 @@ export default function Page() {
           </div>
           <Monsters />
           <figure style={{ marginTop: 26 }}>
-            <div className="frame"><img className="px shrinks" src="/media/worlds-dream.gif" alt="The eight worlds, each as the real game above and the model's dream below" /></div>
+            <div className="frame">
+              <img className="px shrinks day" loading="lazy" src="/media/worlds-dream-day.gif" alt="The eight worlds, each as the real game above and the model's dream below" />
+              <img className="px shrinks night" loading="lazy" src="/media/worlds-dream-night.gif" alt="The eight worlds, each as the real game above and the model's dream below" />
+            </div>
             <figcaption className="caption"><b>Figure 3.</b> The eight worlds in the final evaluation: in each pair the real
               game is on top and the final model&apos;s dream of the same inputs below it. Meadow, night, forest and stone
               (top row); desert, snow, space and the castle with its boss (bottom row).</figcaption>
