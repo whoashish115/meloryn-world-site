@@ -160,7 +160,7 @@ main p, main ul.clean li { color: var(--ink-soft); }
 main p b, main p strong, main p em, main li b, main li em, .tldr { color: var(--ink); }
 td:first-child { color: var(--ink-soft); }
 ul.clean { padding-left: 22px; margin: 0 0 14px; }
-ul.clean li { margin: 7px 0; line-height: 1.6; }
+ul.clean li { margin: 4px 0; line-height: 1.5; }
 ul.clean li::marker { color: var(--accent-2); content: "◆  "; font-size: 12px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
@@ -226,7 +226,7 @@ table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: t
 caption { caption-side: top; text-align: left; font-size: 13px; color: var(--ink-soft); padding-bottom: 8px; }
 caption b { color: var(--ink); }
 thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 500; font-size: 16px; letter-spacing: 0.02em; }
-th, td { padding: 7px 10px; text-align: left; vertical-align: top; }
+th, td { padding: 5px 10px; line-height: 1.45; text-align: left; vertical-align: top; }
 th:first-child, td:first-child { padding-left: 0; }          /* table text starts where the caption and paragraphs start */
 th:last-child, td:last-child { padding-right: 0; }
 tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
