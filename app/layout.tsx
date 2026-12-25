@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const SITE = "https://meloryn.whoashish.com";
 const TITLE = "Meloryn: a platformer dreamed by a neural network";
 const DESCRIPTION =
-  "An original pixel-art platformer played inside a 180M-parameter diffusion world model that draws every frame from your button presses, live on an RTX 3050.";
+  "An original pixel-art platformer played inside a 180M-parameter diffusion world model that draws every frame from your button presses, in real time.";
 const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "Lumi, the heroine of Meloryn, next to the title: a platformer dreamed by a neural network" };
 
 export const metadata: Metadata = {
