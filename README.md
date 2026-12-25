@@ -4,6 +4,8 @@ The website for [Meloryn](https://github.com/whoashish115/meloryn-world), an ori
 frame by a 180M-parameter world model. It presents the game, the model, how it was trained and what it achieves, on a
 single page in the game's own pixel-art style.
 
+Live at **[meloryn.whoashish.com](https://meloryn.whoashish.com)**.
+
 ## Table of contents
 
 - [About the site](#about-the-site)
@@ -73,7 +75,7 @@ npm run build    # writes the static site to ./out
 npm run serve    # previews the build at http://localhost:3124
 ```
 
-The `out/` folder can be served by any static host.
+The `out/` folder can be served by any static host. The live site is at https://meloryn.whoashish.com.
 
 ## License
 
