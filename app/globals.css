@@ -14,6 +14,9 @@
   --pink-soft: #fbe6f1;
   --shadow: #dcdbe2;
   --code-bg: #f7f7f8;
+  --scroll: #c4c4c4;
+  --scroll-hover: #9e9e9e;
+  --select: #d5d4f0;
   --frame-bg: #e9e7f7;
 }
 :root[data-theme="night"] {
@@ -30,11 +33,22 @@
   --pink-soft: #3b2532;
   --shadow: #08080a;
   --code-bg: #16161b;
+  --scroll: #46464a;
+  --scroll-hover: #64646a;
+  --select: #34336c;
   --frame-bg: #1d1c2e;
 }
 
 * { box-sizing: border-box; }
 html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 76px; }
+/* thin neutral-grey scrollbars, light or dark with the theme */
+html { scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px;
+  border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+::selection { background: var(--select); color: var(--ink); }
 body {
   margin: 0;
   background: var(--bg);
