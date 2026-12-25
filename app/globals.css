@@ -60,6 +60,8 @@ body {
   transition: background-color 300ms ease, color 300ms ease;
 }
 img.px, .px { image-rendering: pixelated; }
+/* wider than the column: on 1x screens it is always shrunk, and sharp scaling then drops whole pixel rows from the labels */
+@media (max-resolution: 1.2dppx) { img.px.shrinks { image-rendering: auto; } }
 img.px { display: block; width: 100%; height: auto; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 code { font-family: var(--font-mono), monospace; font-size: 0.86em; background: var(--code-bg);
