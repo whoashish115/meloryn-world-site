@@ -1,7 +1,7 @@
 /* Meloryn Page: neutral page, the game's indigo + pink as accents, pixel details. */
 :root,
 :root[data-theme="day"] {
-  --bg: #f3f3f1;
+  --bg: #ededed;
   --nav: #ffffff;
   --paper: #ffffff;
   --ink: #1c1b22;
@@ -239,7 +239,7 @@ pre.bib { margin: 0; padding: 16px; overflow-x: auto; background: var(--code-bg)
 
 footer.site { margin-top: 90px; background: var(--nav); border-top: 1px solid var(--rule); }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 20px;
-  font-size: 13px; color: var(--ink-soft); }
+  font-size: 15px; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
