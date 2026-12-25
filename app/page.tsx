@@ -141,7 +141,7 @@ export default function Page() {
         <Reveal as="section" id="environment">
           <h2><span className="num">02</span>Environment</h2>
           <p>
-            Meloryn was built for this project, so every pixel is original and every frame carries an exact
+            The game was designed from scratch to be learned, so every pixel is original and every frame carries an exact
             action label. Each level is generated from a seed in one of eight worlds (meadow, night, forest, stone,
             desert, snow, space, and a violet castle with the final boss), with pits, block stairs, pillars, one-way
             platforms, springs, crumbling blocks, spikes, light motes and heart pick-ups, and ends at a glowing
@@ -440,7 +440,7 @@ export default function Page() {
           <h2><span className="num">08</span>Acknowledgements</h2>
           <p>
             Built with PyTorch, tracked with Weights &amp; Biases and backed up on Hugging Face. The game, its art,
-            the levels and the model are original work made for this project.
+            its levels and the model are all original work.
           </p>
         </Reveal>
 
@@ -463,8 +463,11 @@ export default function Page() {
       </main>
       <footer className="site">
         <div className="wrap">
-          <span className="pixel-font">Meloryn · original game, art and model</span>
-          <span>2026</span>
+          <span className="pixel-font">© 2026 Meloryn</span>
+          <span>
+            Code and weights released under the{" "}
+            <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>
+          </span>
         </div>
       </footer>
     </>
